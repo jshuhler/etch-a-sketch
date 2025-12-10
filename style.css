@@ -1,0 +1,10 @@
+body {
+    font-family: "JetBrains Mono", monospace;
+    height: 100vh;
+    font-style: normal;
+    margin: 0px;
+    display: flex;
+    flex-direction: column;
+    background-color: antiquewhite;
+    justify-content: space-between;
+}
