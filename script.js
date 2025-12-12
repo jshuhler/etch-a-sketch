@@ -24,7 +24,7 @@ function makeCustomGrid(userInput){
     for (let row = 0; row < userInput; row++) {
         for (let col = 0; col < userInput; col++) {
             const gridDiv = document.createElement("grid-row");
-            gridDiv.style.cssText = "display: flex; flex-grow: 1; background-color: #dbdbdb; min-width: 60px;";
+            gridDiv.style.cssText = "display: flex; flex-grow: 1; background-color: #dbdbdb;";
             gridContainer.appendChild(gridDiv);
             gridDiv.addEventListener('mouseenter', () => {
                 gridDiv.style.backgroundColor = "black";
@@ -45,7 +45,9 @@ resizeBtn.addEventListener('click', () => {
     // } else if () { //need to figure out how to make sure the user doesn't enter letters
     //     alert("Nope. Enter a number between 1 and 100.");
     } else {
-        gridContainer.removeChild(gridDiv);
+        while (gridContainer.firstChild) {
+            gridContainer.removeChild(gridContainer.firstChild);
+        }
         makeCustomGrid(userInput);
     }     
     console.log(userInput);
