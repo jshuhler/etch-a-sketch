@@ -26,16 +26,20 @@ function makeGrid() {
 // // RESIZING GRID
 function makeCustomGrid(userInput){
     for (let row = 0; row < userInput; row++) {
+        const rowContainer = document.createElement("div");
+        rowContainer.classList = "row-container";
+        rowContainer.style.cssText = "display: flex; flex-direction: column; flex-grow: 1;";
+        gridContainer.appendChild(rowContainer);
         for (let col = 0; col < userInput; col++) {
-            const gridDiv = document.createElement("grid-row");
-            gridDiv.style.cssText = "display: flex; flex-grow: 1; background-color: #dbdbdb;";
-            //NEED SOMETHING IN HERE TO ACTUALLY MAKE THE STUPID GRID WRAP
-            gridContainer.appendChild(gridDiv);
+            const gridDiv = document.createElement("div");
+            gridDiv.classList = "grid-square";
+            gridDiv.style.cssText = "display: flex; flex-grow: 1; height: auto; background-color: #dbdbdb;";
+            rowContainer.appendChild(gridDiv);
             gridDiv.addEventListener('mouseenter', () => {
                 gridDiv.style.backgroundColor = "black";
             })
         }
-    } 
+    }  
 }
 
 resizeBtn.addEventListener('click', () => {
@@ -47,7 +51,7 @@ resizeBtn.addEventListener('click', () => {
         alert("Nope. Enter a number between 1 and 100.");
     } else if (userInput < 1) {
         alert("Nope. Enter a number between 1 and 100.");
-    // } else if () { //need to figure out how to make sure the user doesn't enter letters
+    // } else if (userInput) { //need to figure out how to make sure the user doesn't enter letters
     //     alert("Nope. Enter a number between 1 and 100.");
     } else {
         while (gridContainer.firstChild) {
