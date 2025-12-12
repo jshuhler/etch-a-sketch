@@ -7,11 +7,15 @@ let userInput;
 // CREATING INITITAL GRID
 function makeGrid() {
     for (let row = 0; row < 16; row++) {
+        const rowContainer = document.createElement("div");
+        rowContainer.classList = "row-container";
+        rowContainer.style.cssText = "display: flex; flex-direction: column; flex-grow: 1;";
+        gridContainer.appendChild(rowContainer);
         for (let col = 0; col < 16; col++) {
             const gridDiv = document.createElement("div");
             gridDiv.classList = "grid-square";
-            gridDiv.style.cssText = "display: flex; flex-grow: 1; background-color: #dbdbdb; min-width: 60px;";
-            gridContainer.appendChild(gridDiv);
+            gridDiv.style.cssText = "display: flex; flex-grow: 1; height: auto; background-color: #dbdbdb;";
+            rowContainer.appendChild(gridDiv);
             gridDiv.addEventListener('mouseenter', () => {
                 gridDiv.style.backgroundColor = "black";
             })
@@ -25,6 +29,7 @@ function makeCustomGrid(userInput){
         for (let col = 0; col < userInput; col++) {
             const gridDiv = document.createElement("grid-row");
             gridDiv.style.cssText = "display: flex; flex-grow: 1; background-color: #dbdbdb;";
+            //NEED SOMETHING IN HERE TO ACTUALLY MAKE THE STUPID GRID WRAP
             gridContainer.appendChild(gridDiv);
             gridDiv.addEventListener('mouseenter', () => {
                 gridDiv.style.backgroundColor = "black";
