@@ -1,15 +1,17 @@
 // DECLARING VARIABLES
 const gridContainer = document.querySelector(".grid-container");
 const resizeBtn = document.getElementById('resize-grid-btn');
-
+const clearBtn = document.getElementById('set-canvas-btn');
 let userInput;
+// const gridDiv = document.createElement("div");
+
 
 // CREATING INITITAL GRID
 function makeGrid() {
     for (let row = 0; row < 16; row++) {
         const rowContainer = document.createElement("div");
         rowContainer.classList = "row-container";
-        rowContainer.style.cssText = "display: flex; flex-direction: column; flex-grow: 1;";
+        rowContainer.style.cssText = "display: flex; flex-direction: column; flex-grow: 1; border: black; border-width: 1px;";
         gridContainer.appendChild(rowContainer);
         for (let col = 0; col < 16; col++) {
             const gridDiv = document.createElement("div");
@@ -23,7 +25,7 @@ function makeGrid() {
     } 
 }
 
-// // RESIZING GRID
+// RESIZING GRID
 function makeCustomGrid(userInput){
     for (let row = 0; row < userInput; row++) {
         const rowContainer = document.createElement("div");
@@ -47,21 +49,26 @@ resizeBtn.addEventListener('click', () => {
     userInput = prompt('What canvas dimensions would you like? Enter a number between 1 and 100.');
     if (userInput === "") {
         alert("Please choose a canvas size.");
+    } else if (userInput === null) {
+        alert("Ok then.");
     } else if (userInput > 100) {
-        alert("Nope. Enter a number between 1 and 100.");
+        alert("Nope. Try again with a number between 1 and 100.");
     } else if (userInput < 1) {
-        alert("Nope. Enter a number between 1 and 100.");
-    // } else if (userInput) { //need to figure out how to make sure the user doesn't enter letters
-    //     alert("Nope. Enter a number between 1 and 100.");
+        alert("Nope. Try again with a number between 1 and 100.");
     } else {
         while (gridContainer.firstChild) {
             gridContainer.removeChild(gridContainer.firstChild);
         }
         makeCustomGrid(userInput);
     }     
-    console.log(userInput);
-    return userInput;
+    // console.log(userInput);
+    // return userInput;
 })
+
+// CLEARING THE CANVAS
+// clearBtn.addEventListener('click', () => {
+//     gridDiv.style.cssText = "background-color: #dbdbdb;";
+// })
 
 makeGrid();
 
