@@ -5,7 +5,6 @@ const clearBtn = document.getElementById('reset-canvas-btn');
 const monoBtn = document.getElementById('monochrome-btn');
 const rainbowBtn = document.getElementById('rainbow-btn');
 let userInput;
-// const gridDiv = document.createElement("div");
 let monoMode = true;
 let rbgMode = false;
 
@@ -77,18 +76,15 @@ clearBtn.addEventListener('click', () => {
 
 // MONOCHROME MODE
 monoBtn.addEventListener('click', () => {
-    alert("Under construction, check back soon.")
+    // alert("Under construction, check back soon.")
     let monoMode = true;
     let rbgMode = false;
 })
 
-// RAINBOW MODE
-function randomColor {
-    const randomColor = 
-}
-
+// RBG MODE
+// Current thoughts: adding a true/false switch on the event listener so when the user clicks it it just changes the value and then adding an if statement for the makeGrid functions
 rainbowBtn.addEventListener('click', () => {
-    alert("Under construction, check back soon.")
+    // alert("Under construction, check back soon.")
     let rbgMode = true;
     let monoMode = false;
 })
