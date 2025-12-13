@@ -1,9 +1,13 @@
 // DECLARING VARIABLES
 const gridContainer = document.querySelector(".grid-container");
 const resizeBtn = document.getElementById('resize-grid-btn');
-const clearBtn = document.getElementById('set-canvas-btn');
+const clearBtn = document.getElementById('reset-canvas-btn');
+const monoBtn = document.getElementById('monochrome-btn');
+const rainbowBtn = document.getElementById('rainbow-btn');
 let userInput;
 // const gridDiv = document.createElement("div");
+let monoMode = true;
+let rbgMode = false;
 
 
 // CREATING INITITAL GRID
@@ -66,9 +70,28 @@ resizeBtn.addEventListener('click', () => {
 })
 
 // CLEARING THE CANVAS
-// clearBtn.addEventListener('click', () => {
-//     gridDiv.style.cssText = "background-color: #dbdbdb;";
-// })
+clearBtn.addEventListener('click', () => {
+    // gridDiv.style.cssText = "background-color: #dbdbdb;";
+    alert("Under construction, check back soon.")
+})
+
+// MONOCHROME MODE
+monoBtn.addEventListener('click', () => {
+    alert("Under construction, check back soon.")
+    let monoMode = true;
+    let rbgMode = false;
+})
+
+// RAINBOW MODE
+function randomColor {
+    const randomColor = 
+}
+
+rainbowBtn.addEventListener('click', () => {
+    alert("Under construction, check back soon.")
+    let rbgMode = true;
+    let monoMode = false;
+})
 
 makeGrid();
 
