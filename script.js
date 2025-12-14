@@ -6,10 +6,22 @@ const monoBtn = document.getElementById('monochrome-btn');
 const rbgBtn = document.getElementById('rainbow-btn');
 const eraseBtn = document.getElementById('eraser-btn');
 let userInput;
+let mouseDown = false;
 let monoMode = true;
 let rgbMode = false;
 let eraseMode = false;
 
+// CHECKING FOR MOUSEDOWN
+document.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    mouseDown = true;
+    return mouseDown;
+})
+
+document.addEventListener('mouseup', () => {
+    mouseDown = false;
+    return mouseDown;
+})
 
 // CREATING INITITAL GRID
 function makeGrid() {
@@ -68,21 +80,30 @@ function randomColor() {
     return randRGB
 }
 
-// SETTING THE DRAW COLOR
+// SETTING THE DRAW COLOR & DRAWING
 gridContainer.addEventListener('mouseover', (e) => {
-    if (e.target.matches('.grid-square') && monoMode === true) {
+    if (e.target.matches('.grid-square') && monoMode === true && mouseDown === true) {
         e.target.style.backgroundColor = "black";
-    } else if (e.target.matches('.grid-square') && rgbMode === true) {
+    } else if (e.target.matches('.grid-square') && rgbMode === true && mouseDown === true) {
         e.target.style.backgroundColor = `rgb(${randomColor()} ${randomColor()} ${randomColor()})`;
-    } else if (e.target.matches('.grid-square') && eraseMode === true) {
+    } else if (e.target.matches('.grid-square') && eraseMode === true && mouseDown === true) {
         e.target.style.backgroundColor = "#dbdbdb";
     }
 })
 
 // CLEARING THE CANVAS
 clearBtn.addEventListener('click', () => {
-    // gridDiv.style.cssText = "background-color: #dbdbdb;";
-    alert("Under construction, check back soon.")
+    if (userInput === undefined) {
+        while (gridContainer.firstChild) {
+            gridContainer.removeChild(gridContainer.firstChild);
+        }
+        makeGrid();
+    } else {
+        while (gridContainer.firstChild) {
+            gridContainer.removeChild(gridContainer.firstChild);
+        }
+        makeCustomGrid(userInput);
+    }
 })
 
 // MONOCHROME MODE
@@ -110,7 +131,7 @@ rbgBtn.addEventListener('mouseenter', () => {
 })
 
 rbgBtn.addEventListener('mouseleave', () => {
-    rbgBtn.style.backgroundColor = '#dbdbdb';
+    rbgBtn.style.backgroundColor = '#EFEFEF';
 })
 
 // ERASER MODE
@@ -123,4 +144,3 @@ eraseBtn.addEventListener('click', () => {
 })
 
 makeGrid();
-

@@ -7,7 +7,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #5e5e5e;
+    background-color: #bdbcbc;
     justify-content: space-between;
 }
 
@@ -29,12 +29,12 @@ button:active {
 }
 
 a {
-    color   : antiquewhite;
+    color   : rgb(44, 44, 44);
     text-decoration: none;
     }
 
 a:visited {
-    color: antiquewhite;
+    color: rgb(44, 44, 44);
 }
 
 a:hover {
@@ -45,10 +45,11 @@ a:hover {
 
 /* HEADER */
 .header {
+    color:rgb(44, 44, 44);
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 25px 0px;
+    margin: 25px 0px 0px 0px;
 }
 
 .header-title {
@@ -71,8 +72,9 @@ a:hover {
     display: flex;
     flex-wrap: wrap;
     border: black;
-    height: 900px;
-    width: 900px;
+    height: 800px;
+    width: 800px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
 .row1 {
@@ -85,8 +87,8 @@ a:hover {
 .footer {
     /* background-color: #1f2937; */
     display: flex;
-    color: antiquewhite;
+    color: rgb(44, 44, 44);
     text-align: center;
-    font-size: small;
-    padding: 5px 0px;
+    font-size: 18px;
+    padding: 9px 0px;
 }
