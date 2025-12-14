@@ -3,10 +3,12 @@ const gridContainer = document.querySelector(".grid-container");
 const resizeBtn = document.getElementById('resize-grid-btn');
 const clearBtn = document.getElementById('reset-canvas-btn');
 const monoBtn = document.getElementById('monochrome-btn');
-const rainbowBtn = document.getElementById('rainbow-btn');
+const rbgBtn = document.getElementById('rainbow-btn');
+const eraseBtn = document.getElementById('eraser-btn');
 let userInput;
 let monoMode = true;
-let rbgMode = false;
+let rgbMode = false;
+let eraseMode = false;
 
 
 // CREATING INITITAL GRID
@@ -14,16 +16,13 @@ function makeGrid() {
     for (let row = 0; row < 16; row++) {
         const rowContainer = document.createElement("div");
         rowContainer.classList = "row-container";
-        rowContainer.style.cssText = "display: flex; flex-direction: column; flex-grow: 1; border: black; border-width: 1px;";
+        rowContainer.style.cssText = "display: flex; flex-direction: column; flex-grow: 1;";
         gridContainer.appendChild(rowContainer);
         for (let col = 0; col < 16; col++) {
             const gridDiv = document.createElement("div");
             gridDiv.classList = "grid-square";
             gridDiv.style.cssText = "display: flex; flex-grow: 1; height: auto; background-color: #dbdbdb;";
             rowContainer.appendChild(gridDiv);
-            gridDiv.addEventListener('mouseenter', () => {
-                gridDiv.style.backgroundColor = "black";
-            })
         }
     } 
 }
@@ -40,9 +39,6 @@ function makeCustomGrid(userInput){
             gridDiv.classList = "grid-square";
             gridDiv.style.cssText = "display: flex; flex-grow: 1; height: auto; background-color: #dbdbdb;";
             rowContainer.appendChild(gridDiv);
-            gridDiv.addEventListener('mouseenter', () => {
-                gridDiv.style.backgroundColor = "black";
-            })
         }
     }  
 }
@@ -64,8 +60,23 @@ resizeBtn.addEventListener('click', () => {
         }
         makeCustomGrid(userInput);
     }     
-    // console.log(userInput);
-    // return userInput;
+});
+
+// GENERATING RANDOM COLOR
+function randomColor() {
+    let randRGB = Math.floor(Math.random() * 256);
+    return randRGB
+}
+
+// SETTING THE DRAW COLOR
+gridContainer.addEventListener('mouseover', (e) => {
+    if (e.target.matches('.grid-square') && monoMode === true) {
+        e.target.style.backgroundColor = "black";
+    } else if (e.target.matches('.grid-square') && rgbMode === true) {
+        e.target.style.backgroundColor = `rgb(${randomColor()} ${randomColor()} ${randomColor()})`;
+    } else if (e.target.matches('.grid-square') && eraseMode === true) {
+        e.target.style.backgroundColor = "#dbdbdb";
+    }
 })
 
 // CLEARING THE CANVAS
@@ -76,17 +87,39 @@ clearBtn.addEventListener('click', () => {
 
 // MONOCHROME MODE
 monoBtn.addEventListener('click', () => {
-    // alert("Under construction, check back soon.")
-    let monoMode = true;
-    let rbgMode = false;
+    monoMode = true;
+    rgbMode = false;
+    eraseMode = false;
+    console.log("mono Click");
+    console.log(`monoMode = ${monoMode}, rbgMode = ${rgbMode}, eraseMode = ${eraseMode}`)
+
 })
 
 // RBG MODE
-// Current thoughts: adding a true/false switch on the event listener so when the user clicks it it just changes the value and then adding an if statement for the makeGrid functions
-rainbowBtn.addEventListener('click', () => {
-    // alert("Under construction, check back soon.")
-    let rbgMode = true;
-    let monoMode = false;
+rbgBtn.addEventListener('click', () => {
+    monoMode = false;
+    rgbMode = true;
+    eraseMode = false;
+    console.log("rbg Click");
+    console.log(`monoMode = ${monoMode}, rbgMode = ${rgbMode}, eraseMode = ${eraseMode}`)
+
+})
+
+rbgBtn.addEventListener('mouseenter', () => {
+    rbgBtn.style.backgroundColor = `rgb(${randomColor()} ${randomColor()} ${randomColor()})`;
+})
+
+rbgBtn.addEventListener('mouseleave', () => {
+    rbgBtn.style.backgroundColor = '#dbdbdb';
+})
+
+// ERASER MODE
+eraseBtn.addEventListener('click', () => {
+    monoMode = false;
+    rgbMode = false;
+    eraseMode = true;
+    console.log("eraser Click");
+    console.log(`monoMode = ${monoMode}, rbgMode = ${rgbMode}, eraseMode = ${eraseMode}`)
 })
 
 makeGrid();
