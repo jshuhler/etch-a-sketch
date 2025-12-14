@@ -15,6 +15,7 @@ let eraseMode = false;
 document.addEventListener('mousedown', (e) => {
     e.preventDefault();
     mouseDown = true;
+    console.log(mouseDown);
     return mouseDown;
 })
 
